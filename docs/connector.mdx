@@ -14,7 +14,9 @@ sidebarTitle: "Okta Auth0"
 | Roles | <Icon icon="square-check" iconType="solid"  color="#c937ae"/>\* | <Icon icon="square-check" iconType="solid"  color="#c937ae"/> |
 | Organizations | <Icon icon="square-check" iconType="solid"  color="#c937ae"/> | <Icon icon="square-check" iconType="solid"  color="#c937ae"/> |
 
-\*The connector can optionally sync role permissions.
+**Notes:**
+- \*Role permissions sync is optional. When you enable **Sync permissions**, the connector also syncs your Auth0 APIs as **Resource Server** resources and their permissions as **Scope** resources. Each role gets a **has_permission** entitlement, granted to the scopes the role holds, and each resource server gets a **Scope** entitlement, granted to its scopes.
+- C1 shows role permission grants only after you turn on the **Resource Server** and **Scope** resource types for the connector. Both are off by default on a new connector.
 
 ## Gather Auth0 credentials
 
@@ -60,9 +62,11 @@ A user with the ability to create a new application in Auth0 must perform this t
 	- read:organization\_members
 	- read:roles
 	- read:role\_members
+	- read:resource\_servers (required only if you configure the connector to sync role permissions)
 	- update:users
 	- create:role\_members
 	- create:organization\_members
+	- delete:organization\_members
     </Step>
     <Step>
     Click **Authorize**.
@@ -127,6 +131,9 @@ A user with the ability to create a new application in Auth0 must perform this t
     </Step>
     <Step>
     Click **Save**.
+    </Step>
+    <Step>
+    **Optional.** If you enabled **Sync permissions**, turn on the **Resource Server** and **Scope** resource types in the connector's resource capabilities. C1 does not show role permission grants until both are on.
     </Step>
     <Step>
     The connector's label changes to **Syncing**, followed by **Connected**. You can view the logs to ensure that information is syncing.
