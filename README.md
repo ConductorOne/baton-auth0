@@ -2,9 +2,9 @@
 
 # `baton-auth0` [![Go Reference](https://pkg.go.dev/badge/github.com/conductorone/baton-auth0.svg)](https://pkg.go.dev/github.com/conductorone/baton-auth0) ![verify](https://github.com/conductorone/baton-auth0/actions/workflows/verify.yaml/badge.svg)
 
-`baton-auth0` is a connector for built using the [Baton SDK](https://github.com/conductorone/baton-sdk).
+`baton-auth0` is a connector for Auth0 built using the [Baton SDK](https://github.com/conductorone/baton-sdk).
 
-Check out [Baton](https://github.com/conductorone/baton-sdk) to learn more the project in general.
+Check out [Baton](https://github.com/conductorone/baton-sdk) to learn more about the project in general.
 
 # Getting Started
 
@@ -19,7 +19,7 @@ baton resources
 ## docker
 
 ```
-docker run --rm -v $(pwd):/out -e BATON_DOMAIN_URL=domain_url -e BATON_API_KEY=apiKey -e BATON_USERNAME=username public.ecr.aws/conductorone/baton-auth0:latest -f "/out/sync.c1z"
+docker run --rm -v $(pwd):/out -e BATON_AUTH0_BASE_URL=https://your-tenant.auth0.com -e BATON_AUTH0_CLIENT_ID=clientId -e BATON_AUTH0_CLIENT_SECRET=clientSecret public.ecr.aws/conductorone/baton-auth0:latest -f "/out/sync.c1z"
 ```
 
 ## source
@@ -37,6 +37,9 @@ baton resources
 
 `baton-auth0` will pull down information about the following resources:
 - Users
+- Roles (role membership can be provisioned)
+- Organizations (organization membership can be provisioned)
+- Resource servers and their scopes, with each role's permissions (only with `--sync-permissions`)
 
 # Contributing, Support and Issues
 
@@ -55,15 +58,20 @@ If you don't already have an application, you can create one by clicking the "Cr
 
 Once you have an application, you can find the "Client ID" and "Client Secret" under the "Settings" section. The application should connect to the management API of the domain.
 
-The permissions needed are:
+The permissions needed to sync are:
 - Read Users
-- Read Grants
 - Read Organizations
 - Read Organization Members
 - Read Roles
 - Read Role Members
 - Read Resource Servers
-  - If syncPermissions it's true
+  - Only if `--sync-permissions` is set
+
+To provision access (`--provisioning`), the application also needs:
+- Update Users
+- Create Role Members
+- Create Organization Members
+- Delete Organization Members
 
 # `baton-auth0` Command Line Usage
 
