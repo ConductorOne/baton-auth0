@@ -1,8 +1,8 @@
 ---
 title: "Set up an Okta Auth0 connector"
-description: "C1 provides identity governance and just-in-time provisioning for Okta Auth0. Integrate your Okta Auth0 instance with C1 to run user access reviews (UARs) and enable just-in-time access requests."
+description: "C1 provides identity governance and just-in-time provisioning for Auth0. Integrate your Auth0 instance with C1 to run user access reviews (UARs), enable just-in-time access requests, and automatically provision and deprovision access."
 og:title: "Set up an Okta Auth0 connector"
-og:description: "C1 provides identity governance and just-in-time provisioning for Okta Auth0. Integrate your Okta Auth0 instance with C1 to run user access reviews (UARs) and enable just-in-time access requests."
+og:description: "C1 provides identity governance and just-in-time provisioning for Auth0. Integrate your Auth0 instance with C1 to run user access reviews (UARs), enable just-in-time access requests, and automatically provision and deprovision access."
 sidebarTitle: "Okta Auth0"
 ---
 
@@ -17,6 +17,7 @@ sidebarTitle: "Okta Auth0"
 **Notes:**
 - \*Role permissions sync is optional. When you enable **Sync permissions**, the connector also syncs your Auth0 APIs as **Resource Server** resources and their permissions as **Scope** resources. Each role gets a `has_permission` entitlement, granted to the scopes the role holds, and each resource server gets a `scope` entitlement, granted to the scopes it defines.
 - C1 shows role permission grants only after you turn on the **Resource Server** and **Scope** resource types for the connector and the next sync completes. Both are off by default on a new connector.
+- If you turn **Sync permissions** off after a sync, the next sync removes the Resource Server and Scope resources and the role permission grants from C1.
 
 ## Gather Auth0 credentials
 
@@ -48,7 +49,6 @@ A user with the ability to create a new application in Auth0 must perform this t
 
 	**You'll need these permissions to give C1 **READ** access (syncing access data):**
 	- read:users
-	- read:grants
 	- read:organizations
 	- read:organization\_members
 	- read:roles
@@ -57,7 +57,6 @@ A user with the ability to create a new application in Auth0 must perform this t
 
 	**You'll need these permissions to give C1 **READ/WRITE** access (syncing access data and provisioning access):**
 	- read:users
-	- read:grants
 	- read:organizations
 	- read:organization\_members
 	- read:roles

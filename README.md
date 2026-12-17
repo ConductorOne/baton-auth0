@@ -60,7 +60,6 @@ Once you have an application, you can find the "Client ID" and "Client Secret" u
 
 The permissions needed to sync are:
 - Read Users
-- Read Grants
 - Read Organizations
 - Read Organization Members
 - Read Roles
