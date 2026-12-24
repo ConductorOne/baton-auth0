@@ -17,8 +17,9 @@ sidebarTitle: "Okta Auth0"
 **Notes:**
 - \*Role permissions sync is optional. When you enable **Sync permissions**, the connector also syncs your Auth0 APIs as **Resource Server** resources and their permissions as **Scope** resources. Each role gets a `has_permission` entitlement, granted to the scopes the role holds, and each resource server gets a `scope` entitlement, granted to the scopes it defines.
 - C1 shows role permission grants only after you turn on the **Resource Server** and **Scope** resource types for the connector and the next sync completes. Both are off by default on a new connector.
-- Role permissions belong to the role, not to its members. To see them, open the role's `has_permission` entitlement and look under **Resource grants** on the **Grants** tab. A member's account shows the role, but not the permissions the role holds.
+- C1 shows a role's permissions on the role, not on each member's account, even though Auth0 applies them to every member. To see them, open the role's `has_permission` entitlement and look under **Resource grants** on the **Grants** tab.
 - To include role permissions in an [access review campaign](/product/admin/campaigns), change the campaign's **Grant types** selection to **Resources only** or **Users and resources**. The default, **Users only**, leaves them out.
+- The connector syncs at most 50 permissions per role. If a role holds more, the rest do not appear in C1 and are not included in access reviews.
 - If you turn **Sync permissions** off after a sync, the next sync removes the Resource Server and Scope resources and the role permission grants from C1.
 
 ## Gather Auth0 credentials
